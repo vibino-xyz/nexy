@@ -2,6 +2,9 @@ package user
 
 import "time"
 
+const IDPrefix = "usr"
+const CredTokenIDPrefix = "ctk"
+
 type CredTokenType string
 
 const (

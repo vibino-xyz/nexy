@@ -2,6 +2,17 @@ package rbac
 
 import "time"
 
+const (
+	RoleIDPrefix       = "rol"
+	PermissionIDPrefix = "prm"
+)
+
+const (
+	RoleOwner  = "OWNER"
+	RoleAdmin  = "ADMIN"
+	RoleMember = "MEMBER"
+)
+
 type Role struct {
 	Id             string    `json:"id" db:"id"`
 	OrganizationId *string   `json:"organization_id" db:"organization_id"` // NULL = system role

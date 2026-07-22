@@ -2,6 +2,12 @@ package organization
 
 import "time"
 
+const (
+	IDPrefix           = "org" // organization ids
+	MemberIDPrefix     = "mem" // organization_member ids
+	InvitationIDPrefix = "inv" // invitation ids
+)
+
 type InvitationStatus string
 
 const (

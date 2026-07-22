@@ -2,6 +2,8 @@ package jwt
 
 import "time"
 
+const RefreshTokenIDPrefix = "rft"
+
 type RefreshToken struct {
 	Id             string     `json:"id" db:"id"`
 	UserId         string     `json:"user_id" db:"user_id"`

@@ -4,16 +4,18 @@ CREATE TYPE cred_token_type as ENUM ('EMAIL_VERIFICATION', 'PASSWORD_RESET');
 
 CREATE TYPE invitation_status as ENUM ('PENDING', 'ACCEPTED', 'REVOKED', 'EXPIRED');
 
+CREATE TYPE onboarding_step as ENUM ('PASSWORD', 'PROFILE', 'ORGANIZATION', 'COMPLETE');
+
 CREATE TABLE IF NOT EXISTS "user" (
     id VARCHAR(36),
-    first_name VARCHAR(255),
-    last_name VARCHAR(255),
+    first_name VARCHAR(255) NOT NULL DEFAULT '',
+    last_name VARCHAR(255) NOT NULL DEFAULT '',
     email VARCHAR(255) NOT NULL,
     username VARCHAR(255),
     password_hash TEXT,
     profile_url TEXT,
-    is_verified BOOLEAN DEFAULT FALSE,
-    has_onboarded BOOLEAN DEFAULT FALSE,
+    is_verified BOOLEAN NOT NULL DEFAULT FALSE,
+    onboarding_step onboarding_step NOT NULL DEFAULT 'PASSWORD',
     last_login_at TIMESTAMP,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -29,12 +31,13 @@ CREATE TABLE IF NOT EXISTS credential_token (
     user_id VARCHAR(36) NOT NULL,
     type cred_token_type NOT NULL,
     token_hash TEXT NOT NULL,
-    attempts INTEGER NOT NULL DEFAULT 0,
+    replaced_by_id VARCHAR(36),
     expires_at TIMESTAMP NOT NULL,
     used_at TIMESTAMP,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE,
+    FOREIGN KEY (replaced_by_id) REFERENCES credential_token(id) ON DELETE SET NULL
 );
 
 CREATE TABLE IF NOT EXISTS organization (
@@ -42,8 +45,8 @@ CREATE TABLE IF NOT EXISTS organization (
     name VARCHAR(255) NOT NULL,
     slug VARCHAR(255) UNIQUE NOT NULL,
     owner_id VARCHAR(36) NOT NULL,
-    description TEXT,
-    profile_url TEXT,
+    description TEXT NOT NULL DEFAULT '',
+    profile_url TEXT NOT NULL DEFAULT '',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
@@ -123,7 +126,6 @@ CREATE TABLE IF NOT EXISTS refresh_token (
     user_id VARCHAR(36) NOT NULL,
     organization_id VARCHAR(36),
     token_hash TEXT UNIQUE NOT NULL,
-    replaced_by_token_id VARCHAR(36),
     user_agent TEXT,
     ip_address VARCHAR(45),
     expires_at TIMESTAMP NOT NULL,
@@ -131,8 +133,7 @@ CREATE TABLE IF NOT EXISTS refresh_token (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE,
-    FOREIGN KEY (organization_id) REFERENCES organization(id) ON DELETE CASCADE,
-    FOREIGN KEY (replaced_by_token_id) REFERENCES refresh_token(id) ON DELETE SET NULL
+    FOREIGN KEY (organization_id) REFERENCES organization(id) ON DELETE CASCADE
 );
 
 -- Indexes
