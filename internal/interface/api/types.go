@@ -53,6 +53,15 @@ type inviteRequest struct {
 	Invitations []auth.InviteInput `json:"invitations"`
 }
 
+type updateOrganizationRequest struct {
+	Name        string `json:"name"`
+	Description string `json:"description"`
+}
+
+type changeMemberRoleRequest struct {
+	Role string `json:"role"`
+}
+
 // --- response payloads ---
 
 type createOrganizationResponse struct {
@@ -62,4 +71,20 @@ type createOrganizationResponse struct {
 
 type invitationsResponse struct {
 	Invitations []organization.Invitation `json:"invitations"`
+}
+
+type organizationsResponse struct {
+	Organizations []auth.OrganizationMembership `json:"organizations"`
+}
+
+type tokensResponse struct {
+	Tokens *auth.TokenPair `json:"tokens"`
+}
+
+type membersResponse struct {
+	Members []auth.MemberView `json:"members"`
+}
+
+type invitationViewsResponse struct {
+	Invitations []auth.InvitationView `json:"invitations"`
 }

@@ -3,6 +3,7 @@ package auth
 import (
 	"time"
 
+	"github.com/vibino-xyz/nexy/internal/core/organization"
 	"github.com/vibino-xyz/nexy/internal/core/user"
 )
 
@@ -44,4 +45,45 @@ type AuthResult struct {
 type InviteInput struct {
 	Email string `json:"email"`
 	Role  string `json:"role"` // system role name; defaults to MEMBER when empty
+}
+
+// --- workspace (organization / member) views ---
+
+// OrganizationMembership pairs an organization with the caller's role in it,
+// used to render the org switcher.
+type OrganizationMembership struct {
+	Organization *organization.Organization `json:"organization"`
+	Role         string                     `json:"role"`
+	MemberCount  int                        `json:"member_count"`
+}
+
+// MemberView is a member enriched with the underlying user's public profile.
+type MemberView struct {
+	Id         string    `json:"id"`
+	UserId     string    `json:"user_id"`
+	FirstName  string    `json:"first_name"`
+	LastName   string    `json:"last_name"`
+	Email      string    `json:"email"`
+	Username   *string   `json:"username,omitempty"`
+	ProfileUrl *string   `json:"profile_url,omitempty"`
+	Role       string    `json:"role"`
+	IsOwner    bool      `json:"is_owner"`
+	JoinedAt   time.Time `json:"joined_at"`
+}
+
+// InvitationView is an invitation enriched with the role name and inviter email.
+type InvitationView struct {
+	Id             string    `json:"id"`
+	Email          string    `json:"email"`
+	Role           string    `json:"role"`
+	Status         string    `json:"status"`
+	InvitedByEmail string    `json:"invited_by_email"`
+	ExpiresAt      time.Time `json:"expires_at"`
+	CreatedAt      time.Time `json:"created_at"`
+}
+
+// UpdateOrganizationInput carries the editable organization fields.
+type UpdateOrganizationInput struct {
+	Name        string `json:"name"`
+	Description string `json:"description"`
 }

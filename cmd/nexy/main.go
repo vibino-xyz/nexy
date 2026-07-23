@@ -44,6 +44,7 @@ func appOptions() fx.Option {
 			whttp.WithControllers(
 				api.NewAuthController,
 				api.NewOnboardingController,
+				api.NewOrganizationController,
 			),
 		),
 

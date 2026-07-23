@@ -14,9 +14,15 @@ func httpError(err error) error {
 	switch {
 	case errors.Is(err, auth.ErrInvalidCredentials), errors.Is(err, auth.ErrInvalidToken):
 		return echo.NewHTTPError(http.StatusUnauthorized, err.Error())
-	case errors.Is(err, auth.ErrUserNotFound):
+	case errors.Is(err, auth.ErrUserNotFound),
+		errors.Is(err, auth.ErrOrgNotFound),
+		errors.Is(err, auth.ErrMemberNotFound),
+		errors.Is(err, auth.ErrInvitationNotFound):
 		return echo.NewHTTPError(http.StatusNotFound, err.Error())
-	case errors.Is(err, auth.ErrForbidden):
+	case errors.Is(err, auth.ErrForbidden),
+		errors.Is(err, auth.ErrNotMember),
+		errors.Is(err, auth.ErrCannotModifyOwner),
+		errors.Is(err, auth.ErrCannotModifySelf):
 		return echo.NewHTTPError(http.StatusForbidden, err.Error())
 	case errors.Is(err, auth.ErrUsernameTaken),
 		errors.Is(err, auth.ErrSlugTaken),
@@ -27,7 +33,8 @@ func httpError(err error) error {
 	case errors.Is(err, auth.ErrInvalidOTP),
 		errors.Is(err, auth.ErrEmailNotVerified),
 		errors.Is(err, auth.ErrPasswordNotSet),
-		errors.Is(err, auth.ErrSystemRoleMissing):
+		errors.Is(err, auth.ErrSystemRoleMissing),
+		errors.Is(err, auth.ErrInvalidRole):
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	default:
 		return echo.NewHTTPError(http.StatusInternalServerError, "internal server error")
