@@ -302,6 +302,25 @@ func (s *Service) RevokeInvitation(ctx context.Context, userId, orgId, invitatio
 
 // --- helpers ---
 
+// EnsureManager reports whether the user may manage the organization (ADMIN or
+// OWNER). Exposed so other controllers (e.g. GitHub) can reuse the RBAC check.
+func (s *Service) EnsureManager(ctx context.Context, orgId, userId string) error {
+	_, err := s.requireManager(ctx, orgId, userId)
+	return err
+}
+
+// EnsureMember reports whether the user belongs to the organization at all.
+func (s *Service) EnsureMember(ctx context.Context, orgId, userId string) error {
+	member, err := s.orgs.GetMember(ctx, orgId, userId)
+	if err != nil {
+		return err
+	}
+	if member == nil {
+		return ErrNotMember
+	}
+	return nil
+}
+
 // requireManager verifies the caller is a member of the org with at least ADMIN
 // authority, returning their membership.
 func (s *Service) requireManager(ctx context.Context, orgId, userId string) (*organization.Member, error) {

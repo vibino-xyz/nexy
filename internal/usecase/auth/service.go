@@ -444,7 +444,12 @@ func (s *Service) authResult(ctx context.Context, u *user.User, organizationId s
 
 // issueTokens signs an access token and persists a new opaque refresh token.
 func (s *Service) issueTokens(ctx context.Context, u *user.User, organizationId string, meta RequestMeta) (*TokenPair, error) {
-	access, accessExp, err := s.tokens.GenerateAccessToken(u.Id, organizationId, string(u.OnboardingStep))
+	role, err := s.roleInOrganization(ctx, u.Id, organizationId)
+	if err != nil {
+		return nil, err
+	}
+
+	access, accessExp, err := s.tokens.GenerateAccessToken(u.Id, organizationId, string(u.OnboardingStep), role)
 	if err != nil {
 		return nil, err
 	}
@@ -492,6 +497,20 @@ func (s *Service) primaryOrganizationId(ctx context.Context, userId string) (str
 		return "", nil
 	}
 	return members[0].OrganizationId, nil
+}
+
+func (s *Service) roleInOrganization(ctx context.Context, userId, organizationId string) (string, error) {
+	if organizationId == "" {
+		return "", nil
+	}
+	member, err := s.orgs.GetMember(ctx, organizationId, userId)
+	if err != nil {
+		return "", err
+	}
+	if member == nil {
+		return "", nil
+	}
+	return s.roleName(ctx, member.RoleId)
 }
 
 func (s *Service) requireUser(ctx context.Context, userId string) (*user.User, error) {

@@ -28,8 +28,8 @@ func NewService() (*Service, error) {
 
 func (s *Service) RefreshTTL() time.Duration { return s.refreshTTL }
 
-func (s *Service) GenerateAccessToken(userId, organizationId, onboardingStep string) (string, time.Time, error) {
-	return s.signer.Sign(userId, organizationId, onboardingStep)
+func (s *Service) GenerateAccessToken(userId, organizationId, onboardingStep, role string) (string, time.Time, error) {
+	return s.signer.Sign(userId, organizationId, onboardingStep, role)
 }
 
 func durationFromEnv(key string, fallback time.Duration) time.Duration {
