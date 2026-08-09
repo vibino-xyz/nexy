@@ -6,7 +6,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/vibino-xyz/commons/jwtauth"
-	"github.com/vibino-xyz/commons/whttp"
+	"github.com/vibino-xyz/commons/vhttp"
 	"github.com/vibino-xyz/nexy/internal/usecase/auth"
 )
 
@@ -15,7 +15,7 @@ type OnboardingController struct {
 	verifier *jwtauth.Verifier
 }
 
-func NewOnboardingController(service *auth.Service, verifier *jwtauth.Verifier) whttp.Controller {
+func NewOnboardingController(service *auth.Service, verifier *jwtauth.Verifier) vhttp.Controller {
 	return &OnboardingController{service: service, verifier: verifier}
 }
 

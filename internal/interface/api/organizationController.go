@@ -5,7 +5,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/vibino-xyz/commons/jwtauth"
-	"github.com/vibino-xyz/commons/whttp"
+	"github.com/vibino-xyz/commons/vhttp"
 	"github.com/vibino-xyz/nexy/internal/usecase/auth"
 )
 
@@ -16,7 +16,7 @@ type OrganizationController struct {
 	verifier *jwtauth.Verifier
 }
 
-func NewOrganizationController(service *auth.Service, verifier *jwtauth.Verifier) whttp.Controller {
+func NewOrganizationController(service *auth.Service, verifier *jwtauth.Verifier) vhttp.Controller {
 	return &OrganizationController{service: service, verifier: verifier}
 }
 

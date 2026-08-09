@@ -6,7 +6,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 	"github.com/vibino-xyz/commons/jwtauth"
-	"github.com/vibino-xyz/commons/whttp"
+	"github.com/vibino-xyz/commons/vhttp"
 	"github.com/vibino-xyz/nexy/internal/core/jwt"
 	"github.com/vibino-xyz/nexy/internal/infra/mail"
 	"github.com/vibino-xyz/nexy/internal/infra/psql"
@@ -40,8 +40,8 @@ func appOptions() fx.Option {
 
 		fx.Provide(auth.NewService),
 
-		whttp.DefaultServer(
-			whttp.WithControllers(
+		vhttp.DefaultServer(
+			vhttp.WithControllers(
 				api.NewAuthController,
 				api.NewOnboardingController,
 				api.NewOrganizationController,
